@@ -13,7 +13,8 @@ export async function GET(context) {
   for (const post of posts) {
     const { Content } = await render(post);
     const content = await container.renderToString(Content);
-    const link = new URL(`/posts/${post.id}/`, context.url.origin).toString();
+    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const link = new URL(`${base}/posts/${post.id}/`, context.site).toString();
     const pubDate = post.data.datePublished;
     items.push({ ...post.data, pubDate, link, content });
   }
@@ -24,7 +25,7 @@ export async function GET(context) {
       "Notes on AI systems, platform engineering, architecture, and engineering leadership.",
     site: context.site,
     trailingSlash: false,
-    stylesheet: "/rss/pretty-feed-v3.xsl",
+    stylesheet: `${import.meta.env.BASE_URL}rss/pretty-feed-v3.xsl`,
     items,
   });
 }

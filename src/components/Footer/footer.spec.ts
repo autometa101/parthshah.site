@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 test("includes contact and RSS links", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Email" })).toHaveAttribute(
     "href",
-    "mailto:hello@parthshah.dev",
+    "mailto:partha.shah29@gmail.com",
   );
   await expect(page.getByRole("link", { name: "RSS" })).toHaveAttribute(
     "href",

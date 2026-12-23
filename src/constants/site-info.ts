@@ -11,9 +11,9 @@ export const siteInfo = {
   description:
     "Parth Shah is a software engineer and technical leader building AI systems, platform engineering capabilities, and dependable software.",
   rssTitle: "Engineering notes from Parth Shah",
-  email: "hello@parthshah.dev",
+  email: "partha.shah29@gmail.com",
   socials: {
-    email: { name: "Email", href: "mailto:hello@parthshah.dev", icon: "mail" },
+    email: { name: "Email", href: "mailto:partha.shah29@gmail.com", icon: "mail" },
     rss: { name: "RSS", href: "/rss.xml", icon: "rss" },
   } satisfies Record<string, SocialLink>,
 } as const;

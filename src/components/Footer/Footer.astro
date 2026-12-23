@@ -22,7 +22,7 @@ const lastUpdated = buildDate.toLocaleDateString("en-US", {
   <ul class="socials">
     {Object.values(siteInfo.socials).map((social) => (
       <li>
-        <a href={social.href} aria-label={social.name}>
+        <a href={social.name === "RSS" ? `${base}/rss.xml` : social.href} aria-label={social.name}>
           <SocialIcon icon={social.icon} />
         </a>
       </li>
