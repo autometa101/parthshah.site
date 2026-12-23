@@ -9,6 +9,7 @@ const posts = await getCollection("posts");
 const sortedPosts = posts.sort(
   (a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime(),
 );
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <BaseLayout
@@ -24,7 +25,7 @@ const sortedPosts = posts.sort(
         <p class="hero-copy">I’m Parth Shah, an engineer and technical leader. I build dependable AI platforms and make complex engineering systems easier to operate, evolve, and trust.</p>
         <div class="hero-links">
           <a class="primary-link" href="#work">What I work on <span aria-hidden="true">↓</span></a>
-          <a href="/posts/">Read my writing <span aria-hidden="true">↗</span></a>
+          <a href={`${base}/posts/`}>Read my writing <span aria-hidden="true">↗</span></a>
         </div>
         <div class="career-signals" aria-label="Career highlights">
           <div><strong>15+</strong><span>years building software</span></div>
@@ -61,7 +62,7 @@ const sortedPosts = posts.sort(
     <Center>
       <div class="section-heading">
         <div><p class="section-label">FIELD NOTES</p><h2>Ideas from the work.</h2></div>
-        <a class="all-writing" href="/posts/">All writing <span aria-hidden="true">↗</span></a>
+        <a class="all-writing" href={`${base}/posts/`}>All writing <span aria-hidden="true">↗</span></a>
       </div>
       <PostList posts={sortedPosts} />
     </Center>

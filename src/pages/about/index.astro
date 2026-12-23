@@ -5,6 +5,7 @@ import ProseLayout from "../../layouts/ProseLayout.astro";
 const title = "About";
 const description =
   "Software engineering, AI systems, platform strategy, and technical leadership.";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <ProseLayout title={title} description={description}>
@@ -20,5 +21,5 @@ const description =
   <p>Today, I work at the architecture and implementation layers: shaping cloud-native platforms, guiding cross-functional delivery, and building the foundations for AI-enabled workflows. Across that path, I’ve mentored more than 150 engineers and partnered with 18+ teams.</p>
   <h2>Tools are secondary to the system</h2>
   <p>My hands-on experience includes Java, Go, Python, and TypeScript; cloud infrastructure and Kubernetes; event-driven systems and data platforms; and the observability and security practices needed to run them. I choose tools to fit the operating context, not the other way around.</p>
-  <p>For notes on this work, visit <a href="/posts/">the blog</a>. You can also email <a href={`mailto:${siteInfo.email}`}>hello@parthshah.dev</a>.</p>
+  <p>For notes on this work, visit <a href={`${base}/posts/`}>the blog</a>. You can also email <a href={`mailto:${siteInfo.email}`}>hello@parthshah.dev</a>.</p>
 </ProseLayout>

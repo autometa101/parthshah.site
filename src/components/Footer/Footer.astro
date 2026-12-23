@@ -2,6 +2,7 @@
 import { siteInfo } from "../../constants/site-info";
 import SocialIcon from "./SocialIcon.astro";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const buildDate = new Date();
 const lastUpdated = buildDate.toLocaleDateString("en-US", {
   month: "short",
@@ -13,10 +14,10 @@ const lastUpdated = buildDate.toLocaleDateString("en-US", {
 
 <footer>
   <div class="links">
-    <a href="/">Home</a>
-    <a href="/#work">Work</a>
-    <a href="/posts/">Writing</a>
-    <a href="/about/">About</a>
+    <a href={`${base}/`}>Home</a>
+    <a href={`${base}/#work`}>Work</a>
+    <a href={`${base}/posts/`}>Writing</a>
+    <a href={`${base}/about/`}>About</a>
   </div>
   <ul class="socials">
     {Object.values(siteInfo.socials).map((social) => (

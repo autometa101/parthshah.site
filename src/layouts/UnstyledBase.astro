@@ -29,6 +29,7 @@ const canonicalURL = noIndex
   : new URL(Astro.url.pathname, Astro.site);
 const pageTitle =
   title === siteInfo.name ? title : `${title} · ${siteInfo.name}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <!doctype html>
@@ -66,20 +67,20 @@ const pageTitle =
     </script>
     <Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
     <Font cssVariable="--font-mono" />
-    <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon.svg?v=4`} type="image/svg+xml" />
     <link
       rel="icon"
-      href="/favicon-light.png"
+      href={`${base}/favicon-light.png`}
       type="image/png"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
-      href="/favicon-dark.png"
+      href={`${base}/favicon-dark.png`}
       type="image/png"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
     <link
       rel="alternate"
@@ -101,8 +102,8 @@ const pageTitle =
       content={previewImage?.alt ?? "Parth Shah builds dependable AI and software platforms."}
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="manifest" href={`${base}/manifest.json`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
     <title>{pageTitle}</title>
   </head>
   <body>
