@@ -1,0 +1,30 @@
+---
+title: "Building reliable agent workflows"
+description: "A field guide to durable orchestration, recovery, and observability for AI agent systems."
+datePublished: 2026-12-16
+category: "Tutorial"
+tags:
+  - AI Systems
+  - Agentic Systems
+  - Distributed Systems
+  - Reliability
+  - Observability
+---
+
+Production agent workflows look less like a conversation and more like a distributed system. They have state, retries, external side effects, deadlines, partial failures, and operators who need to understand what happened.
+
+## Model the workflow explicitly
+
+Represent stages and transitions rather than hiding the entire process in a large prompt. An explicit workflow makes progress visible, allows recovery from known states, and gives teams a place to attach policies and measurements.
+
+## Use durable state
+
+Persist every meaningful step: the request, plan, tool calls, results, approvals, and final outcome. Durable state makes retries safe and gives engineers a coherent record when a workflow fails or produces an unexpected result.
+
+## Add observability at the boundaries
+
+Trace model calls, tool calls, permissions, costs, latency, and handoffs. Correlate these signals with the business task rather than collecting telemetry only at the infrastructure level.
+
+## Design recovery from the beginning
+
+Assume tools will fail and models will produce invalid output. Validate inputs, enforce idempotency for side effects, define retry budgets, and provide a human recovery path for ambiguous states.

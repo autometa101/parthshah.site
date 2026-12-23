@@ -1,0 +1,167 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<form class="blog-search" role="search" data-blog-search>
+  <label for="post-search">Search writing</label>
+  <input
+    id="post-search"
+    name="q"
+    type="search"
+    placeholder="Search topics, tools, or ideas"
+    autocomplete="off"
+    data-search-input
+  />
+  <fieldset>
+    <legend>Filter by tag</legend>
+    <div class="tag-filters">
+      <button type="button" class="tag-filter" data-tag="" aria-pressed="true">All</button>
+      {tags.map((tag) => (
+        <button type="button" class="tag-filter" data-tag={tag.toLocaleLowerCase()} aria-pressed="false">
+          {tag}
+        </button>
+      ))}
+    </div>
+  </fieldset>
+  <p class="search-status" aria-live="polite" data-search-status></p>
+  <p class="no-results" data-no-results hidden>No writing matches those filters. Try another search or tag.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLElement>("[data-blog-search]");
+  const input = form?.querySelector<HTMLInputElement>("[data-search-input]");
+  const status = form?.querySelector<HTMLElement>("[data-search-status]");
+  const noResults = form?.querySelector<HTMLElement>("[data-no-results]");
+  const buttons = form?.querySelectorAll<HTMLButtonElement>("[data-tag]");
+  const posts = document.querySelectorAll<HTMLElement>(".dot-leaders > li");
+
+  if (form && input && status && noResults && buttons) {
+    const params = new URLSearchParams(window.location.search);
+    input.value = params.get("q") ?? "";
+    let activeTag = (params.get("tag") ?? "").toLocaleLowerCase();
+
+    const applyFilters = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      const terms = query.split(/\s+/).filter(Boolean);
+      let visible = 0;
+
+      for (const post of posts) {
+        const searchableText = post.dataset.search ?? "";
+        const matchesText = terms.every((term) => searchableText.includes(term));
+        const tags = (post.dataset.tags ?? "").split("|");
+        const matchesTag = !activeTag || tags.includes(activeTag);
+        const isVisible = matchesText && matchesTag;
+        post.hidden = !isVisible;
+        if (isVisible) visible += 1;
+      }
+
+      noResults.hidden = visible > 0;
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.tag === activeTag));
+      }
+
+      status.textContent = `Showing ${visible} of ${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
+
+      const nextParams = new URLSearchParams();
+      if (input.value.trim()) nextParams.set("q", input.value.trim());
+      if (activeTag) nextParams.set("tag", activeTag);
+      const nextUrl = nextParams.size
+        ? `${window.location.pathname}?${nextParams.toString()}`
+        : window.location.pathname;
+      window.history.replaceState(null, "", nextUrl);
+    };
+
+    input.addEventListener("input", applyFilters);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeTag = button.dataset.tag ?? "";
+        applyFilters();
+      });
+    });
+
+    applyFilters();
+  }
+</script>
+
+<style>
+  .blog-search {
+    margin-block-end: var(--space-xl);
+
+    > label,
+    legend {
+      display: block;
+      margin-block-end: var(--space-xs);
+      color: var(--gray-11);
+      font: var(--step--2) / 1.4 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      max-width: 34rem;
+      padding: 0.75em 0.9em;
+      border: 1px solid var(--gray-7);
+      border-radius: 0;
+      color: var(--gray-12);
+      background: var(--gray-2);
+      font: inherit;
+    }
+
+    input:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin-block-start: var(--space-m);
+    }
+
+    legend {
+      padding: 0;
+    }
+  }
+
+  .tag-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .tag-filter {
+    padding: 0.35em 0.7em;
+    border: 1px solid var(--gray-6);
+    color: var(--gray-11);
+    background: transparent;
+    cursor: pointer;
+    font: var(--step--2) / 1.4 var(--font-mono);
+  }
+
+  .tag-filter[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    color: var(--gray-12);
+    background: var(--color-accent-soft);
+  }
+
+  .search-status {
+    min-height: 1.5em;
+    margin-block: var(--space-s) 0;
+    color: var(--gray-11);
+    font-size: var(--step--2);
+  }
+
+  .no-results {
+    margin-block: var(--space-m) 0;
+    color: var(--gray-11);
+  }
+
+  .dot-leaders > li[hidden] {
+    display: none;
+  }
+</style>

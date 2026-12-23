@@ -1,0 +1,63 @@
+{
+  "name": "parth-shah-site",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.24.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.24.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:only": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && biome check",
+    "check:fix": "astro check && biome check --write",
+    "test": "playwright test",
+    "check-links": "astro build && lychee --config .lychee.toml .",
+    "knip": "knip"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "./node_modules/.bin/nano-staged"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "@observablehq/plot": "^0.6.19",
+    "astro": "7.4.13",
+    "astro-expressive-code": "^0.44.4",
+    "classnames": "^2.5.1",
+    "dayjs": "^1.11.23",
+    "howler": "^2.2.4",
+    "linkedom": "^0.18.15",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-imgattr": "^1.1.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.65.1",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "knip": "^6.49.0",
+    "nano-staged": "^1.0.2",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,23 @@
+---
+import { siteInfo } from "../../constants/site-info";
+import ProseLayout from "../../layouts/ProseLayout.astro";
+
+const title = "About";
+const description = "Software engineering, AI systems, platform strategy, and technical leadership.";
+---
+
+<ProseLayout title={title} description={description}>
+  <p><strong>I’m Parth, a software engineer and technical leader.</strong> I turn complex software systems into clear, dependable platforms for engineering teams.</p>
+  <h2>What I focus on</h2>
+  <p>My work sits across architecture, platform engineering, developer workflows, applied AI, and organizational scale. I care about durable systems, thoughtful automation, clear ownership, and creating conditions where teams can do their best work.</p>
+  <h2>AI engineering</h2>
+  <p>I build agent platforms and MCP integrations with explicit permissions, typed tools, evaluation, observability, and meaningful human approval. The goal is not automation for its own sake: it is reliable capability that earns trust in real workflows.</p>
+  <h2>Engineering leadership</h2>
+  <p>I help teams improve their architecture and delivery practices, reduce operational friction, and raise the engineering bar without losing sight of people. I believe technical strategy succeeds when the organization can understand and act on it.</p>
+  <h2>A career across the stack</h2>
+  <p>I began by building full-stack products in small, fast-moving teams, working across user-facing applications, APIs, data stores, and production operations. That foundation led into enterprise software and distributed backend systems, where reliability, security, and integration become essential design concerns.</p>
+  <p>Today, I work at the architecture and implementation layers: shaping cloud-native platforms, guiding cross-functional delivery, and building the foundations for AI-enabled workflows. Across that path, I’ve mentored more than 150 engineers and partnered with 18+ teams.</p>
+  <h2>Tools are secondary to the system</h2>
+  <p>My hands-on experience includes Java, Go, Python, and TypeScript; cloud infrastructure and Kubernetes; event-driven systems and data platforms; and the observability and security practices needed to run them. I choose tools to fit the operating context, not the other way around.</p>
+  <p>For notes on this work, visit <a href="/posts/">the blog</a>. You can also email <a href={`mailto:${siteInfo.email}`}>hello@parthshah.dev</a>.</p>
+</ProseLayout>

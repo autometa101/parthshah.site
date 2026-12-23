@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title description">
+  <title id="title">A governed agent workflow</title>
+  <desc id="description">A request passes through a policy boundary to an agent. The agent proposes an action that passes through an approval gate and scoped tool before producing an outcome.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0v6l7-3z" fill="#627469"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #202722; }
+      .label { font-size: 15px; font-weight: 650; letter-spacing: .04em; }
+      .detail { font-size: 12px; fill: #646d65; }
+      .node { fill: #fbfaf6; stroke: #c9d0c8; stroke-width: 2; }
+      .accent { fill: #e7eee8; stroke: #70917a; }
+      .approval { fill: #f3eadc; stroke: #b79564; }
+      .line { fill: none; stroke: #627469; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="300" fill="#f3f4ef"/>
+  <text x="40" y="43" class="detail">A SMALL, EXPLICIT TRUST BOUNDARY</text>
+  <rect x="36" y="101" width="145" height="76" rx="3" class="node"/>
+  <text x="108" y="132" text-anchor="middle" class="label">REQUEST</text>
+  <text x="108" y="154" text-anchor="middle" class="detail">intent + identity</text>
+  <path d="M181 139h49" class="line"/>
+  <rect x="240" y="83" width="155" height="112" rx="3" class="accent"/>
+  <text x="317" y="123" text-anchor="middle" class="label">POLICY</text>
+  <text x="317" y="147" text-anchor="middle" class="detail">scope · permissions</text>
+  <text x="317" y="167" text-anchor="middle" class="detail">limits · audit</text>
+  <path d="M395 139h49" class="line"/>
+  <rect x="454" y="101" width="145" height="76" rx="3" class="node"/>
+  <text x="526" y="132" text-anchor="middle" class="label">AGENT</text>
+  <text x="526" y="154" text-anchor="middle" class="detail">reason + propose</text>
+  <path d="M599 139h49" class="line"/>
+  <rect x="658" y="83" width="130" height="112" rx="3" class="approval"/>
+  <text x="723" y="123" text-anchor="middle" class="label">APPROVAL</text>
+  <text x="723" y="147" text-anchor="middle" class="detail">human gate</text>
+  <text x="723" y="167" text-anchor="middle" class="detail">when needed</text>
+  <path d="M788 139h40" class="line"/>
+  <rect x="836" y="101" width="104" height="76" rx="3" class="node"/>
+  <text x="888" y="132" text-anchor="middle" class="label">TOOL</text>
+  <text x="888" y="154" text-anchor="middle" class="detail">scoped action</text>
+  <path d="M888 177v48H526v-36" class="line"/>
+  <text x="707" y="247" text-anchor="middle" class="detail">observable result · recoverable workflow</text>
+</svg>

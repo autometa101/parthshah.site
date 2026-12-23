@@ -1,0 +1,52 @@
+---
+title: "Where AI platforms need boundaries"
+description: "A practical architecture for agent capabilities, permissions, evaluation, and human oversight."
+datePublished: 2026-12-23
+category: "Development"
+tags:
+  - AI Systems
+  - Agentic Systems
+  - Platform Engineering
+  - Governance
+  - Evaluation
+---
+
+The useful question is not whether an agent can do a task. It is whether the organization can trust it to do that task consistently, under real permissions, when the system is incomplete or the context is ambiguous.
+
+<figure class="feature">
+
+![A workflow showing a request passing through policy checks to an agent, then through an approved tool to an outcome.](./agent-boundary.svg)
+
+<figcaption>Keep permissions and policy checks between the model and consequential actions.</figcaption>
+</figure>
+
+## Define the operating boundary
+
+Start with an explicit boundary around the agent: which systems it can read, what actions it can take, where approval is required, and what it must not do. Agent frameworks should make these boundaries visible in configuration and observable in every execution.
+
+## Separate reasoning from execution
+
+Use the model to plan and interpret, but keep side-effecting operations behind typed tools with narrow contracts. This gives the system clear authorization checks, stable interfaces, validation, audit logs, and an easy place to add retries or fallbacks.
+
+For example, keep input validation and execution context in the tool contract rather than relying on prompt instructions alone:
+
+```ts
+type ToolContext = {
+  actorId: string;
+  signal: AbortSignal;
+};
+
+type AgentTool<Input, Output> = {
+  name: string;
+  parseInput(value: unknown): Input;
+  execute(input: Input, context: ToolContext): Promise<Output>;
+};
+```
+
+## Evaluate work, not just answers
+
+Measure task completion, tool correctness, latency, cost, permission violations, and human recovery. Build a representative evaluation set from real workflows, then run it continuously as prompts, tools, models, and products change.
+
+## Keep people meaningful
+
+Human approval is effective when it carries context and is placed before consequential actions. An approval queue should explain the proposed action, show the evidence, and make the safe alternative obvious.

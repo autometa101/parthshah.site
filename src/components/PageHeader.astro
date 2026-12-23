@@ -1,0 +1,125 @@
+---
+import dayjs from "dayjs";
+
+import Center from "./Center.astro";
+import { Icon } from "./Icon/Icon";
+import Picture from "./Picture.astro";
+import { RelativeDate } from "./RelativeDate/RelativeDate";
+
+interface Props {
+  title: string;
+  description?: string;
+  headerImage?: {
+    image: ImageMetadata[];
+    alt: string;
+  };
+  datePublished?: Date;
+  dateModified?: Date;
+}
+
+const { title, description, headerImage, datePublished, dateModified } =
+  Astro.props;
+
+const isModifiedSameDay = dayjs(datePublished).isSame(dateModified, "day");
+---
+
+<header class="page-header">
+  <Center>
+    {
+      headerImage && (
+        <div class="page-image">
+          <Picture img={headerImage.image} imgAlt={headerImage.alt} />
+        </div>
+      )
+    }
+    <hgroup aria-roledescription="Heading group">
+      <h1 itemprop="name" class="page-title">
+        {title}
+      </h1>
+      {
+        description && (
+          <p aria-roledescription="subtitle" class="page-subtitle">
+            {description}
+          </p>
+        )
+      }
+    </hgroup>
+    {
+      datePublished && (
+        <div class="date">
+          <div class="icon">
+            <Icon icon="seedling" size="20" />
+          </div>
+          <span>
+            Planted <RelativeDate date={datePublished} client:load />
+            {dateModified && !isModifiedSameDay && (
+              <span class="tended">
+                {" "}
+                + tended <RelativeDate date={dateModified} client:load />
+              </span>
+            )}
+          </span>
+        </div>
+      )
+    }
+  </Center>
+</header>
+
+<style>
+  .page-header {
+    padding-block-end: clamp(2.5rem, 7vw, 5rem);
+  }
+
+  .page-image {
+    background: var(--gray-5);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--radius-m);
+    margin-block-start: var(--space-m);
+  }
+
+  .page-title {
+    text-wrap: pretty;
+    max-width: 760px;
+    padding-block-start: clamp(3rem, 9vw, 7rem);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  .page-subtitle {
+    max-width: 600px;
+    color: var(--gray-11);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    padding-block-start: var(--space-m);
+    text-wrap: pretty;
+  }
+
+  .date {
+    display: flex;
+    align-items: baseline;
+    column-gap: var(--space-2xs);
+    margin-block-start: var(--space-l);
+    color: var(--color-accent);
+    font: var(--step--2) / 1.5 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  .icon {
+    align-self: flex-start;
+    margin-top: 0.05em;
+  }
+
+  .tended {
+    color: var(--gray-11);
+
+    @media (width < 600px) {
+      display: block;
+    }
+  }
+</style>

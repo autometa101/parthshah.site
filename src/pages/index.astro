@@ -1,0 +1,272 @@
+---
+import { getCollection } from "astro:content";
+import Center from "../components/Center.astro";
+import PostList from "../components/PostList.astro";
+import { siteInfo } from "../constants/site-info";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = await getCollection("posts");
+const sortedPosts = posts.sort(
+  (a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime(),
+);
+---
+
+<BaseLayout
+  title={siteInfo.name}
+  description={siteInfo.description}
+  includeFooter
+>
+  <section class="home">
+    <Center>
+      <div class="hero">
+        <p class="eyebrow">SOFTWARE ENGINEERING · AI SYSTEMS · PLATFORM</p>
+        <h1 class="intro">Building systems<br />for an <em>AI-first</em> world.</h1>
+        <p class="hero-copy">I’m Parth Shah, an engineer and technical leader. I build dependable AI platforms and make complex engineering systems easier to operate, evolve, and trust.</p>
+        <div class="hero-links">
+          <a class="primary-link" href="#work">What I work on <span aria-hidden="true">↓</span></a>
+          <a href="/posts/">Read my writing <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="career-signals" aria-label="Career highlights">
+          <div><strong>15+</strong><span>years building software</span></div>
+          <div><strong>150+</strong><span>engineers mentored</span></div>
+          <div><strong>18+</strong><span>teams supported</span></div>
+        </div>
+      </div>
+    </Center>
+  </section>
+  <section id="work">
+    <Center>
+      <p class="section-label">THE WORK</p>
+      <h2>Good systems make<br />good work possible.</h2>
+      <div class="focus-list">
+        <article><span class="focus-index">01</span><h3>AI systems</h3><p>Production agents with scoped tools, evaluation, observability, access controls, and human approval where it matters.</p></article>
+        <article><span class="focus-index">02</span><h3>Platform engineering</h3><p>Paved roads and shared services that lower cognitive load and help teams ship with confidence.</p></article>
+        <article><span class="focus-index">03</span><h3>Engineering leadership</h3><p>Architecture, developer workflows, technical strategy, and mentoring that turn team potential into durable outcomes.</p></article>
+      </div>
+    </Center>
+  </section>
+  <section class="approach">
+    <Center>
+      <div class="section-heading">
+        <div><p class="section-label">HOW I WORK</p><h2>From first principles<br />to production systems.</h2></div>
+      </div>
+      <div class="focus-list">
+        <article><span class="focus-index">01</span><h3>Architecture with context</h3><p>Connect technical decisions to reliability, security, cost, and the teams who operate the system.</p></article>
+        <article><span class="focus-index">02</span><h3>Build, measure, improve</h3><p>Stay close to implementation and production feedback; use evidence to evolve systems and workflows.</p></article>
+        <article><span class="focus-index">03</span><h3>Make teams stronger</h3><p>Share context, set clear standards, and mentor engineers so good decisions scale beyond one person.</p></article>
+      </div>
+    </Center>
+  </section>
+  <section>
+    <Center>
+      <div class="section-heading">
+        <div><p class="section-label">FIELD NOTES</p><h2>Ideas from the work.</h2></div>
+        <a class="all-writing" href="/posts/">All writing <span aria-hidden="true">↗</span></a>
+      </div>
+      <PostList posts={sortedPosts} />
+    </Center>
+  </section>
+</BaseLayout>
+
+<style>
+  .home {
+    padding-block: clamp(5rem, 13vw, 10rem) var(--space-3xl);
+  }
+
+  .hero {
+    max-width: 760px;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: var(--color-accent);
+    font: 500 var(--step--2) / 1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .intro {
+    max-width: 760px;
+    margin-block: var(--space-l) var(--space-xl);
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8.5vw, 7rem);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+    text-wrap: balance;
+
+    em {
+      color: var(--color-accent);
+      font-family: var(--font-reading);
+      font-weight: 400;
+      letter-spacing: -0.07em;
+    }
+  }
+
+  .hero-copy {
+    max-width: 580px;
+    color: var(--gray-11);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .hero-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    margin-block-start: var(--space-xl);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-s);
+      text-decoration: none;
+      font-size: var(--step--1);
+    }
+
+    .primary-link {
+      padding: 0.75em 1em;
+      color: var(--gray-1);
+      background: var(--gray-12);
+    }
+  }
+
+  .hero-note {
+    margin-block: var(--space-2xl) 0;
+    color: var(--gray-11);
+    font: var(--step--2) / 1.5 var(--font-mono);
+    letter-spacing: 0.025em;
+
+    span:first-child {
+      color: var(--gray-12);
+    }
+  }
+
+  .career-signals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+    max-width: 610px;
+    margin-block-start: var(--space-2xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--gray-6);
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xs);
+    }
+
+    strong {
+      font-size: var(--step-2);
+      line-height: 1;
+      font-weight: var(--font-weight-medium);
+      letter-spacing: -0.05em;
+    }
+
+    span {
+      color: var(--gray-11);
+      font-size: var(--step--2);
+    }
+  }
+
+  section {
+    width: 100%;
+    padding-block-end: clamp(4rem, 8vw, 7rem);
+  }
+
+  h2 {
+    max-width: 650px;
+    margin-block: var(--space-s) var(--space-xl);
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .focus-list {
+    border-block-start: 1px solid var(--gray-6);
+
+    article {
+      display: grid;
+      grid-template-columns: 2rem minmax(170px, 0.8fr) 1.4fr;
+      gap: var(--space-m);
+      align-items: baseline;
+      padding-block: var(--space-m);
+      border-block-end: 1px solid var(--gray-6);
+    }
+
+    h3 {
+      font-size: var(--step-0);
+      font-weight: var(--font-weight-medium);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      color: var(--gray-11);
+      font-size: var(--step--1);
+      line-height: 1.6;
+    }
+
+    .focus-index {
+      color: var(--color-accent);
+      font: var(--step--2) / 1 var(--font-mono);
+    }
+
+    @media (width < 650px) {
+      article {
+        grid-template-columns: 1.5rem 1fr;
+        gap: var(--space-xs) var(--space-s);
+      }
+
+      p {
+        grid-column: 2;
+      }
+    }
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-l);
+    margin-block-end: var(--space-l);
+
+    h2 {
+      margin-block-end: 0;
+    }
+  }
+
+  .approach {
+    margin-block: var(--space-s);
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+    background: var(--gray-3);
+  }
+
+  .all-writing {
+    flex: none;
+    margin-block-end: 0.4em;
+    color: var(--color-accent);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+
+  @media (width < 520px) {
+    .career-signals {
+      gap: var(--space-s);
+
+      span {
+        max-width: 8rem;
+        line-height: 1.35;
+      }
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--space-s);
+    }
+  }
+</style>

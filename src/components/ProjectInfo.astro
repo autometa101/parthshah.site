@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+
+import ProjectInfoBlock from "./ProjectInfoBlock.astro";
+
+interface Props {
+  timeline?: {
+    start: string;
+    end: string;
+  };
+  roles?: string[];
+  tech?: string[];
+  website?: string;
+  repo?: string;
+  collaborators?: Array<{
+    name: string;
+    img: ImageMetadata;
+    url: string;
+  }>;
+}
+
+const { timeline, roles, tech, website, repo, collaborators } = Astro.props;
+---
+
+<dl class="project-info">
+  {timeline && (
+    <ProjectInfoBlock title="Timeline">
+      {timeline.start}&hairsp;&ndash;&hairsp;{timeline.end}
+    </ProjectInfoBlock>
+  )}
+  {roles && (
+    <ProjectInfoBlock title="My Role">
+      <ul>
+        {roles.map((role) => (
+          <li>{role}</li>
+        ))}
+      </ul>
+    </ProjectInfoBlock>
+  )}
+  {collaborators && (
+    <ProjectInfoBlock title="Collaborators">
+      <ul>
+        {collaborators.map((collaborator) => (
+          <li>
+            <a class="collaborator" href={collaborator.url}>
+              <Image
+                src={collaborator.img}
+                alt={`A photo of ${collaborator.name}`}
+                class="avatar"
+              />
+              {collaborator.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </ProjectInfoBlock>
+  )}
+  {tech && (
+    <ProjectInfoBlock title="Tech">
+      <ul>
+        {tech.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </ProjectInfoBlock>
+  )}
+  {website && (
+    <ProjectInfoBlock title="Website">
+      <ul>
+        <li>
+          <a href={website}>{website.split("//")[1]}</a>
+        </li>
+      </ul>
+    </ProjectInfoBlock>
+  )}
+  {repo && (
+    <ProjectInfoBlock title="Source">
+      <ul>
+        <li>
+          <a href={`https://github.com/${repo}`}>View on GitHub</a>
+        </li>
+      </ul>
+    </ProjectInfoBlock>
+  )}
+</dl>
+
+<style>
+  .project-info {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gray-3);
+    padding: var(--gutter);
+    grid-column: popout;
+    gap: var(--space-m);
+    font-size: var(--step--1);
+
+    @media (width < 860px) {
+      grid-column: full;
+    }
+
+    ul,
+    li {
+      all: unset;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-2xs);
+    }
+
+    li:not(:last-child)::after {
+      content: ",";
+      color: var(--gray-11);
+    }
+  }
+
+  .collaborator {
+    display: inline;
+    padding-left: calc(var(--space-l) + var(--space-2xs));
+    position: relative;
+  }
+
+  .avatar {
+    background: var(--gray-4);
+    width: var(--space-l);
+    height: var(--space-l);
+    border-radius: var(--radius-full);
+    line-height: 0;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+</style>

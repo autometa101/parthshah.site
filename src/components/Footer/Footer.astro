@@ -1,0 +1,109 @@
+---
+import { siteInfo } from "../../constants/site-info";
+import SocialIcon from "./SocialIcon.astro";
+
+const buildDate = new Date();
+const lastUpdated = buildDate.toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<footer>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/#work">Work</a>
+    <a href="/posts/">Writing</a>
+    <a href="/about/">About</a>
+  </div>
+  <ul class="socials">
+    {Object.values(siteInfo.socials).map((social) => (
+      <li>
+        <a href={social.href} aria-label={social.name}>
+          <SocialIcon icon={social.icon} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="banner">
+    &copy; Parth Shah. Last updated{" "}
+    <time datetime={buildDate.toISOString()}>{lastUpdated}</time>.
+  </div>
+</footer>
+
+<style>
+  footer {
+    --gutter: var(--space-xl);
+    --content: min(860px, 100% - var(--gutter) * 2);
+    width: 100%;
+    padding-block: var(--space-2xl);
+    border-block-start: 1px solid var(--gray-6);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gutter);
+    row-gap: var(--space-l);
+  }
+
+  .links,
+  .socials,
+  .banner {
+    width: var(--content);
+    margin-inline: auto;
+  }
+
+  .links {
+    grid-column: 1;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+
+    a {
+      padding-block: 0.2em;
+      text-decoration: none;
+    }
+  }
+
+  .socials {
+    grid-column: 2;
+    justify-self: end;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin-block: 0;
+
+    li {
+      display: flex;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      width: 40px;
+    }
+  }
+
+  .banner {
+    grid-column: 1 / -1;
+    color: var(--gray-11);
+    font-size: var(--step--1);
+  }
+
+  @media (width < 650px) {
+    footer {
+      grid-template-columns: 1fr;
+    }
+
+    .links,
+    .socials,
+    .banner {
+      grid-column: 1;
+      justify-self: start;
+    }
+  }
+</style>

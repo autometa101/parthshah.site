@@ -1,0 +1,27 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "typeRoots": [
+      "./src/types",
+      "./node_modules/@types",
+      "./public/scripts"
+    ]
+  },
+
+  "include": [
+    "astro.config.ts",
+    "./src/types/*.d.ts",
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "legacy-nextjs-backup",
+    "node_modules",
+    "playwright-report",
+    "public",
+    "test-results"
+  ]
+}
