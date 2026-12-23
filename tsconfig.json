@@ -3,11 +3,7 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "typeRoots": [
-      "./src/types",
-      "./node_modules/@types",
-      "./public/scripts"
-    ]
+    "typeRoots": ["./src/types", "./node_modules/@types", "./public/scripts"]
   },
 
   "include": [

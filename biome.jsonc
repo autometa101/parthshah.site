@@ -11,11 +11,9 @@
       "!**/test-results",
       "!**/.vercel",
       "!**/.netlify",
-      "!worker-configuration.d.ts",
       "!**/.vscode",
       "!**/.astro",
-      "!**/.wrangler",
-      "!**/src/components/Synth/unmute.js"
+      "!**/legacy-nextjs-backup"
     ]
   },
   "formatter": {

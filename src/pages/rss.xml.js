@@ -20,7 +20,8 @@ export async function GET(context) {
 
   return await rss({
     title: "Engineering notes from Parth Shah",
-    description: "Notes on AI systems, platform engineering, architecture, and engineering leadership.",
+    description:
+      "Notes on AI systems, platform engineering, architecture, and engineering leadership.",
     site: context.site,
     trailingSlash: false,
     stylesheet: "/rss/pretty-feed-v3.xsl",

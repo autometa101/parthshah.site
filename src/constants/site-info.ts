@@ -8,7 +8,8 @@ export type SocialLink = {
 
 export const siteInfo = {
   name: "Parth Shah",
-  description: "Parth Shah is a software engineer and technical leader building AI systems, platform engineering capabilities, and dependable software.",
+  description:
+    "Parth Shah is a software engineer and technical leader building AI systems, platform engineering capabilities, and dependable software.",
   rssTitle: "Engineering notes from Parth Shah",
   email: "hello@parthshah.dev",
   socials: {
